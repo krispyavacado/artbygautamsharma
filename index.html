@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gautam Sharma — Multidisciplinary Designer | artbygautamsharma.</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Archivo Black (Ultra-Chunky Display), Space Grotesk (Body/Subheads/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Archivo Black"', 'sans-serif'],
+            grotesk: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            pop: {
+              offwhite: '#F7F4EB',
+              teal: '#2F5869',
+              cream: '#FEF3B5',
+              amber: '#DD9431',
+              crimson: '#9A2424',
+              oxblood: '#4D0808',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 5-Color Retro-Editorial Palette + Off-White Ground */
+    :root {
+      --off-white: #F7F4EB;
+      --teal: #2F5869;
+      --cream: #FEF3B5;
+      --amber: #DD9431;
+      --crimson: #9A2424;
+      --oxblood: #4D0808;
+    }
+
+    /* Neo-brutalist global styling & pop streetwear energy */
+    body {
+      background-color: var(--off-white);
+      color: var(--oxblood);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--cream);
+      color: var(--oxblood);
+    }
+
+    /* Thick borders & hard offset shadows */
+    .brutal-border {
+      border: 3px solid var(--oxblood);
+    }
+    .brutal-border-4 {
+      border: 4px solid var(--oxblood);
+    }
+    .brutal-shadow {
+      box-shadow: 6px 6px 0px var(--oxblood);
+    }
+    .brutal-shadow-sm {
+      box-shadow: 4px 4px 0px var(--oxblood);
+    }
+    .brutal-shadow-lg {
+      box-shadow: 8px 8px 0px var(--oxblood);
+    }
+
+    /* Explicit Hero CTA Button Styles (25% reduced size, zero override conflicts) */
+    .hero-btn-view {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: var(--amber);
+      color: var(--oxblood);
+      border: 2px solid var(--oxblood);
+      box-shadow: 3px 3px 0px var(--oxblood);
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .hero-btn-view:hover {
+      background-color: var(--cream);
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px var(--oxblood);
+    }
+    .hero-btn-view:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--oxblood);
+    }
+
+    .hero-btn-touch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: var(--crimson) !important;
+      color: #FFFFFF !important;
+      border: 2px solid var(--oxblood);
+      box-shadow: 3px 3px 0px var(--oxblood);
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .hero-btn-touch:hover {
+      background-color: var(--oxblood) !important;
+      color: #FFFFFF !important;
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px var(--oxblood);
+    }
+    .hero-btn-touch:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--oxblood);
+    }
+
+    /* Tactile hover press animation */
+    .brutal-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .brutal-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--oxblood);
+    }
+    .brutal-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px var(--oxblood);
+    }
+
+    .brutal-card {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+    .brutal-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 10px 10px 0px var(--oxblood);
+    }
+
+    /* Infinite scrolling marquee ticker */
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+    }
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Modal pop-in animation */
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(16px) rotate(-1deg); }
+      to { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+    }
+    .modal-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle dotted halftone background texture */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(77, 8, 8, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-pop-offwhite text-pop-oxblood min-h-screen">
+
+  <!-- ==================== STICKY CHUNKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-pop-offwhite border-b-4 border-pop-oxblood">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Wordmark Badge -->
+      <a href="#top" class="inline-flex items-center px-3.5 py-2 bg-pop-cream text-pop-oxblood brutal-border brutal-shadow-sm font-display text-sm sm:text-base tracking-tight -rotate-1 hover:rotate-0 transition-transform">
+        artbygautamsharma<span class="text-pop-crimson">.</span>
+      </a>
+
+      <!-- Desktop Pill Navigation -->
+      <nav class="hidden md:flex items-center gap-2 lg:gap-3 font-grotesk font-bold text-sm uppercase tracking-wide text-pop-oxblood">
+        <a href="#projects" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-amber transition-colors">Work</a>
+        <a href="#expertise" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-cream transition-colors">Expertise</a>
+        <a href="#directory" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-teal hover:text-white transition-colors">Directory</a>
+        <a href="#about" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-crimson hover:text-white transition-colors">About</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex hero-btn-touch">
+          Get in Touch &rarr;
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2.5 bg-white text-pop-oxblood brutal-border brutal-shadow-sm rounded-lg" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t-4 border-pop-oxblood bg-pop-cream px-4 py-4 space-y-2 font-grotesk font-bold uppercase text-sm text-pop-oxblood">
+      <a href="#projects" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">Work</a>
+      <a href="#expertise" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">Expertise</a>
+      <a href="#directory" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">Directory</a>
+      <a href="#about" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">About</a>
+      <a href="#contact" class="block px-4 py-2.5 rounded-lg text-center" style="background-color:#9A2424;color:#FFFFFF;border:2px solid #4D0808;">Get in Touch &rarr;</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== 1. FULL-BLEED HERO BANNER ==================== -->
+    <section class="relative w-full min-h-[78vh] sm:min-h-[84vh] flex items-center justify-center border-b-4 border-pop-oxblood overflow-hidden bg-pop-offwhite">
+      <!-- Raw, Un-Tinted, Full-Color Gallery Hero Image (NO overlays, NO gradients, NO blend modes) -->
+      <img
+        src="assets/hero-gallery.jpg"
+        alt="Gautam Sharma — Portfolio Gallery Hero"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: none; mix-blend-mode: normal; opacity: 1;"
+        onerror="this.src='https://placehold.co/1920x1080/2F5869/FEF3B5?text=assets%2Fhero-gallery.jpg';"
+      />
+
+      <!-- Hero Overlaid Typography (Directly over raw photo) -->
+      <div class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 py-20 text-center flex flex-col items-center">
+        <!-- Tilted Sticker Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 bg-pop-cream text-pop-oxblood brutal-border brutal-shadow-sm font-grotesk font-bold text-xs sm:text-sm uppercase tracking-widest -rotate-2 mb-7 rounded-full">
+          <span class="w-2.5 h-2.5 rounded-full bg-pop-crimson border-2 border-pop-oxblood inline-block"></span>
+          Multidisciplinary Portfolio
+        </div>
+
+        <!-- Huge Chunky Headline in Off-White (#F7F4EB) with Oxblood Stroke & Shadow -->
+        <h1
+          class="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.98] text-pop-offwhite mb-6"
+          style="color: #F7F4EB; -webkit-text-stroke: 2px #4D0808; text-shadow: 5px 5px 0px #4D0808;"
+        >
+          GAUTAM SHARMA — PORTFOLIO
+        </h1>
+
+        <!-- Subhead -->
+        <div class="inline-block bg-pop-oxblood/95 text-pop-cream px-4 py-2 sm:px-6 sm:py-2.5 brutal-border border-pop-cream/30 font-grotesk font-bold text-xs sm:text-base lg:text-lg uppercase tracking-widest rotate-1 mb-9 rounded-lg">
+          Graphic Design &bull; 3D &bull; Product &bull; Service Design
+        </div>
+
+        <!-- Compact Hero CTA Buttons (25% reduced size, explicit inline styles) -->
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a
+            href="#projects"
+            class="hero-btn-view"
+            style="padding: 9px 18px; font-size: 13px; border: 2px solid #4D0808; box-shadow: 3px 3px 0px #4D0808; font-weight: 800; text-transform: uppercase; border-radius: 6px; transition: all 0.15s ease; background-color: #FEF3B5; color: #4D0808;"
+          >
+            VIEW WORK
+          </a>
+          <a
+            href="#contact"
+            class="hero-btn-touch"
+            style="padding: 9px 18px; font-size: 13px; border: 2px solid #4D0808; box-shadow: 3px 3px 0px #4D0808; font-weight: 800; text-transform: uppercase; border-radius: 6px; transition: all 0.15s ease; background-color: #9A2424 !important; color: #FFFFFF !important;"
+          >
+            GET IN TOUCH
+          </a>
+        </div>
+      </div>
+
+      <!-- Playful Corner Sticker Badge -->
+      <div class="hidden sm:flex items-center justify-center absolute z-20 bottom-6 right-8 w-24 h-24 rounded-full bg-pop-amber text-pop-oxblood brutal-border brutal-shadow font-display text-[10px] text-center uppercase leading-tight p-2 rotate-12">
+        Contains WIP &amp; Final Projects! &#9733;
+      </div>
+    </section>
+
+    <!-- ==================== 2. INFINITE SCROLLING TICKER MARQUEE ==================== -->
+    <div class="bg-pop-amber border-b-4 border-pop-oxblood py-3.5 sm:py-4 marquee-wrap select-none" aria-hidden="true">
+      <div class="marquee-track font-display text-base sm:text-xl uppercase tracking-wider text-pop-oxblood">
+        <span class="mx-6">Graphic Design &bull; UI &amp; Brand Identity &bull; 3D Art &bull; Product Development &amp; Management &bull; Service Design &bull;</span>
+        <span class="mx-6">Graphic Design &bull; UI &amp; Brand Identity &bull; 3D Art &bull; Product Development &amp; Management &bull; Service Design &bull;</span>
+        <span class="mx-6">Graphic Design &bull; UI &amp; Brand Identity &bull; 3D Art &bull; Product Development &amp; Management &bull; Service Design &bull;</span>
+        <span class="mx-6">Graphic Design &bull; UI &amp; Brand Identity &bull; 3D Art &bull; Product Development &amp; Management &bull; Service Design &bull;</span>
+      </div>
+    </div>
+
+    <!-- ==================== 2.5 FEATURED ARTWORKS & ILLUSTRATIONS ==================== -->
+    <section id="featured-artworks" class="border-b-4 border-pop-oxblood bg-pop-offwhite halftone-bg py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header + Filter Pills -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div>
+            <span class="inline-block px-3 py-1 bg-pop-crimson text-white brutal-border font-grotesk font-bold text-xs uppercase tracking-widest mb-3 -rotate-1 rounded">
+              Illustration / Digital Art (05)
+            </span>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none text-pop-oxblood">
+              Featured Artworks &amp; Illustrations
+            </h2>
+          </div>
+
+          <!-- Illustration Filter Tabs -->
+          <div class="flex flex-wrap gap-2.5" id="illusFilterBar" role="tablist" aria-label="Filter illustrations">
+            <button data-illus-filter="all" class="illus-filter-btn px-4 py-2 rounded-full font-grotesk font-bold text-xs uppercase brutal-border brutal-shadow-sm bg-pop-oxblood text-pop-cream brutal-btn">
+              All
+            </button>
+            <button data-illus-filter="digital-illustration" class="illus-filter-btn px-4 py-2 rounded-full font-grotesk font-bold text-xs uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              Digital Illustration
+            </button>
+            <button data-illus-filter="editorial-illustration" class="illus-filter-btn px-4 py-2 rounded-full font-grotesk font-bold text-xs uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              Editorial Illustration
+            </button>
+            <button data-illus-filter="traditional-mixed-media" class="illus-filter-btn px-4 py-2 rounded-full font-grotesk font-bold text-xs uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              Traditional / Mixed Media
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Illustrations Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="illustrationsGrid">
+
+          <!-- 1. AINA -->
+          <article class="illus-card brutal-card bg-pop-amber text-pop-oxblood brutal-border-4 brutal-shadow rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-illus-cat="digital-illustration" onclick="openLightbox('assets/AINA.jpg', 'AINA', 'Digital Illustration / Portrait', 'Profile portrait on warm amber with thorny green vines and a white rose.')">
+            <div class="aspect-[4/5] border-b-4 border-pop-oxblood overflow-hidden bg-pop-cream relative">
+              <img
+                src="assets/AINA.jpg"
+                alt="AINA — Digital Illustration"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x750/DD9431/4D0808?text=AINA.jpg';"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-pop-cream text-pop-oxblood brutal-border font-display text-[10px] uppercase rounded -rotate-2">
+                01 &bull; Portrait
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-[10px] uppercase tracking-wider rounded-full mb-2">
+                  Digital Illustration / Portrait
+                </span>
+                <h3 class="font-display text-2xl uppercase leading-tight mb-1.5">AINA</h3>
+                <p class="font-grotesk font-medium text-xs sm:text-sm text-pop-oxblood/90">
+                  Profile portrait on warm amber with thorny green vines and a white rose.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t-2 border-pop-oxblood/25 font-display text-[11px] uppercase flex items-center justify-between">
+                <span>View Full Size</span>
+                <span>&#8599;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Ascension -->
+          <article class="illus-card brutal-card bg-pop-crimson text-white brutal-border-4 brutal-shadow rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-illus-cat="digital-illustration" onclick="openLightbox('assets/Gautam_Sharma.jpg', 'Ascension', 'Digital Illustration / Portrait', 'Side-profile portrait with a white dove carrying an olive branch against a purple-crimson-amber gradient.')">
+            <div class="aspect-[4/5] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+              <img
+                src="assets/Gautam_Sharma.jpg"
+                alt="Ascension — Digital Illustration"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x750/9A2424/FEF3B5?text=Gautam_Sharma.jpg';"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-pop-amber text-pop-oxblood brutal-border font-display text-[10px] uppercase rounded rotate-2">
+                02 &bull; Portrait
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 bg-pop-cream text-pop-oxblood brutal-border font-grotesk font-bold text-[10px] uppercase tracking-wider rounded-full mb-2">
+                  Digital Illustration / Portrait
+                </span>
+                <h3 class="font-display text-2xl uppercase leading-tight mb-1.5">Ascension</h3>
+                <p class="font-grotesk font-medium text-xs sm:text-sm text-white/95">
+                  Side-profile portrait with a white dove carrying an olive branch against a purple-crimson-amber gradient.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t-2 border-white/25 font-display text-[11px] uppercase flex items-center justify-between">
+                <span>View Full Size</span>
+                <span>&#8599;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Glass Study -->
+          <article class="illus-card brutal-card bg-pop-teal text-white brutal-border-4 brutal-shadow rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-illus-cat="traditional-mixed-media" onclick="openLightbox('assets/IMG_20191213_120221.jpg', 'Glass Study', 'Traditional / Mixed Media', 'High-contrast monochrome portrait painted on glass, displayed on a wooden studio easel.')">
+            <div class="aspect-[4/5] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+              <img
+                src="assets/IMG_20191213_120221.jpg"
+                alt="Glass Study — Traditional / Mixed Media"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x750/2F5869/FEF3B5?text=IMG_20191213_120221.jpg';"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-pop-cream text-pop-oxblood brutal-border font-display text-[10px] uppercase rounded -rotate-1">
+                03 &bull; Glass Paint
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 bg-pop-amber text-pop-oxblood brutal-border font-grotesk font-bold text-[10px] uppercase tracking-wider rounded-full mb-2">
+                  Traditional / Mixed Media
+                </span>
+                <h3 class="font-display text-2xl uppercase leading-tight mb-1.5">Glass Study</h3>
+                <p class="font-grotesk font-medium text-xs sm:text-sm text-white/95">
+                  High-contrast monochrome portrait painted on glass, displayed on a wooden studio easel.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t-2 border-white/25 font-display text-[11px] uppercase flex items-center justify-between">
+                <span>View Full Size</span>
+                <span>&#8599;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Swim (泳ご) -->
+          <article class="illus-card brutal-card bg-pop-cream text-pop-oxblood brutal-border-4 brutal-shadow rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-illus-cat="digital-illustration" onclick="openLightbox('assets/PORTRAITFINAL_5.jpg', 'Swim (泳ご)', 'Digital Illustration / Portrait', 'Side-profile portrait surrounded by grey dolphins, pink botanical silhouettes, and Japanese typography (泳ご).')">
+            <div class="aspect-[4/5] border-b-4 border-pop-oxblood overflow-hidden bg-white relative">
+              <img
+                src="assets/PORTRAITFINAL_5.jpg"
+                alt="Swim (泳ご) — Digital Illustration"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x750/FEF3B5/4D0808?text=PORTRAITFINAL_5.jpg';"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-pop-crimson text-white brutal-border font-display text-[10px] uppercase rounded rotate-1">
+                04 &bull; Portrait
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-[10px] uppercase tracking-wider rounded-full mb-2">
+                  Digital Illustration / Portrait
+                </span>
+                <h3 class="font-display text-2xl uppercase leading-tight mb-1.5">Swim (泳ご)</h3>
+                <p class="font-grotesk font-medium text-xs sm:text-sm text-pop-oxblood/90">
+                  Side-profile portrait surrounded by grey dolphins, pink botanical silhouettes, and Japanese typography (泳ご).
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t-2 border-pop-oxblood/25 font-display text-[11px] uppercase flex items-center justify-between">
+                <span>View Full Size</span>
+                <span>&#8599;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Blossom & Rams -->
+          <article class="illus-card brutal-card bg-pop-oxblood text-white brutal-border-4 brutal-shadow rounded-2xl overflow-hidden flex flex-col cursor-pointer sm:col-span-2 lg:col-span-2" data-illus-cat="editorial-illustration" onclick="openLightbox('assets/SharmaGautam_CGRD6013_Illustration.jpg', 'Blossom & Rams', 'Editorial Illustration', 'Textured illustration of a figure in white robes framed by pink cherry blossoms and two grazing golden rams.')">
+            <div class="aspect-[16/10] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+              <img
+                src="assets/SharmaGautam_CGRD6013_Illustration.jpg"
+                alt="Blossom & Rams — Editorial Illustration"
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/960x600/4D0808/FEF3B5?text=SharmaGautam_CGRD6013_Illustration.jpg';"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-pop-amber text-pop-oxblood brutal-border font-display text-[10px] uppercase rounded -rotate-1">
+                05 &bull; Editorial
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 bg-pop-amber text-pop-oxblood brutal-border font-grotesk font-bold text-[10px] uppercase tracking-wider rounded-full mb-2">
+                  Editorial Illustration
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-1.5">Blossom &amp; Rams</h3>
+                <p class="font-grotesk font-medium text-xs sm:text-sm text-white/90 max-w-2xl">
+                  Textured illustration of a figure in white robes framed by pink cherry blossoms and two grazing golden rams.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t-2 border-white/25 font-display text-[11px] uppercase flex items-center justify-between">
+                <span>View Full Size</span>
+                <span>&#8599;</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 3-CARD EXPERTISE BENTO ("WHAT I DO") ==================== -->
+    <section id="expertise" class="bg-pop-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <span class="inline-block px-3 py-1 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-xs uppercase tracking-widest mb-3 -rotate-1 rounded">
+              Capabilities
+            </span>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none text-pop-oxblood">
+              What I Do
+            </h2>
+          </div>
+          <p class="font-grotesk font-medium text-sm sm:text-base max-w-md text-pop-oxblood/85">
+            Bridging tactile visual craft with product strategy and human-centered service systems.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1: Cream / Oxblood -->
+          <div class="brutal-card bg-pop-cream text-pop-oxblood brutal-border-4 brutal-shadow rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 bg-pop-oxblood text-pop-cream font-display text-xs rounded-md">01</span>
+                <span class="text-2xl" aria-hidden="true">&#10022;</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-4">
+                Graphic Design
+              </h3>
+              <p class="font-grotesk font-semibold text-sm sm:text-base leading-relaxed mb-6">
+                UI Design, Brand Identity, 3D &amp; Digital Art.
+              </p>
+            </div>
+            <div class="pt-5 border-t-2 border-pop-oxblood/30 flex flex-wrap gap-2 font-grotesk font-bold text-xs uppercase">
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">UI Design</span>
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Brand Identity</span>
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">3D Modeling</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Teal / Cream -->
+          <div class="brutal-card bg-pop-teal text-white brutal-border-4 brutal-shadow rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 bg-pop-cream text-pop-oxblood font-display text-xs brutal-border rounded-md">02</span>
+                <span class="text-2xl" aria-hidden="true">&#9881;</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-4">
+                Product Dev &amp; Mgmt
+              </h3>
+              <p class="font-grotesk font-semibold text-sm sm:text-base leading-relaxed mb-6 text-white/95">
+                Roadmaps, Cross-Functional Execution, Prototyping &amp; Launch.
+              </p>
+            </div>
+            <div class="pt-5 border-t-2 border-white/30 flex flex-wrap gap-2 font-grotesk font-bold text-xs uppercase text-pop-oxblood">
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Roadmaps</span>
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Prototyping</span>
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Launch</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Crimson / White -->
+          <div class="brutal-card bg-pop-crimson text-white brutal-border-4 brutal-shadow rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 bg-pop-amber text-pop-oxblood font-display text-xs brutal-border rounded-md">03</span>
+                <span class="text-2xl" aria-hidden="true">&#9733;</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-4">
+                Service Design
+              </h3>
+              <p class="font-grotesk font-semibold text-sm sm:text-base leading-relaxed mb-6 text-white/95">
+                User Research, Journey Mapping, Systems &amp; Touchpoint Strategy.
+              </p>
+            </div>
+            <div class="pt-5 border-t-2 border-white/30 flex flex-wrap gap-2 font-grotesk font-bold text-xs uppercase text-pop-oxblood">
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Research</span>
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Journey Maps</span>
+              <span class="px-2.5 py-1 bg-pop-offwhite brutal-border rounded-md">Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SELECTED PROJECTS ("PROJECTS") ==================== -->
+    <section id="projects" class="border-y-4 border-pop-oxblood bg-pop-offwhite halftone-bg py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header + Filter Pills -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="bg-pop-cream p-4 sm:p-5 brutal-border brutal-shadow-sm inline-block -rotate-1 rounded-xl">
+            <span class="font-grotesk font-bold text-xs uppercase tracking-widest text-pop-crimson block mb-1">
+              Selected Works (04)
+            </span>
+            <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none text-pop-oxblood">
+              Projects
+            </h2>
+          </div>
+
+          <!-- Interactive Filter Pills (Exact 5 Categories) -->
+          <div class="flex flex-wrap gap-2.5" id="filterBar" role="tablist" aria-label="Filter projects">
+            <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full font-grotesk font-bold text-xs sm:text-sm uppercase brutal-border brutal-shadow-sm bg-pop-oxblood text-pop-cream brutal-btn">
+              All
+            </button>
+            <button data-filter="visual-design" class="filter-btn px-5 py-2.5 rounded-full font-grotesk font-bold text-xs sm:text-sm uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              Visual Design
+            </button>
+            <button data-filter="3d-ceramics" class="filter-btn px-5 py-2.5 rounded-full font-grotesk font-bold text-xs sm:text-sm uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              3D/ Ceramics
+            </button>
+            <button data-filter="ui-ux" class="filter-btn px-5 py-2.5 rounded-full font-grotesk font-bold text-xs sm:text-sm uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              UI/UX
+            </button>
+            <button data-filter="product-service" class="filter-btn px-5 py-2.5 rounded-full font-grotesk font-bold text-xs sm:text-sm uppercase brutal-border brutal-shadow-sm bg-white text-pop-oxblood brutal-btn">
+              Product &amp; Service Design
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Existing Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" id="projectsGrid">
+
+          <!-- Project 1: The Art Of Letting Go (3D/ Ceramics) -->
+          <article class="project-card brutal-card bg-pop-amber text-pop-oxblood brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="3d-ceramics" onclick="openCaseStudy('letting-go')">
+            <div>
+              <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+                <img
+                  src="assets/the-art-of-letting-go.jpg"
+                  alt="The Art Of Letting Go — Ceramics"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/960x660/DD9431/4D0808?text=assets%2Fthe-art-of-letting-go.jpg';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 bg-pop-cream text-pop-oxblood brutal-border font-display text-xs uppercase rounded-md -rotate-2">
+                  01 &bull; Ceramics
+                </span>
+              </div>
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-[11px] uppercase tracking-wider rounded-full">
+                    3D/ Ceramics
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-2">
+                  The Art Of Letting Go
+                </h3>
+                <p class="font-grotesk font-medium text-sm sm:text-base text-pop-oxblood/90">
+                  Created using <strong>Ceramics</strong>. Tactile sculptural exploration of materiality, form, and emotional release.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 sm:pb-7">
+              <div class="w-full py-3 px-4 bg-pop-offwhite text-pop-oxblood font-display text-xs sm:text-sm uppercase brutal-border rounded-xl flex items-center justify-between">
+                <span>Open Case Study</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: The Escapist (3D/ Ceramics, Visual Design) -->
+          <article class="project-card brutal-card bg-pop-teal text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="3d-ceramics visual-design" onclick="openCaseStudy('escapist')">
+            <div>
+              <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+                <img
+                  src="assets/the-escapist.png"
+                  alt="The Escapist — Blender & Substance Painter"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/960x660/2F5869/FEF3B5?text=assets%2Fthe-escapist.png';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 bg-pop-amber text-pop-oxblood brutal-border font-display text-xs uppercase rounded-md rotate-2">
+                  02 &bull; 3D Render
+                </span>
+              </div>
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 bg-pop-cream text-pop-oxblood brutal-border font-grotesk font-bold text-[11px] uppercase tracking-wider rounded-full">
+                    3D/ Ceramics &bull; Visual Design
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-2">
+                  The Escapist
+                </h3>
+                <p class="font-grotesk font-medium text-sm sm:text-base text-white/95">
+                  Created using <strong>Blender &amp; Substance Painter</strong>. Atmospheric world-building, custom shading, and cinematic lighting.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 sm:pb-7">
+              <div class="w-full py-3 px-4 bg-pop-offwhite text-pop-oxblood font-display text-xs sm:text-sm uppercase brutal-border rounded-xl flex items-center justify-between">
+                <span>Open Case Study</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: GameHaven (UI/UX, Product & Service Design) -->
+          <article class="project-card brutal-card bg-pop-oxblood text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="ui-ux product-service" onclick="openCaseStudy('gamehaven')">
+            <div>
+              <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+                <img
+                  src="assets/gamehaven.jpg"
+                  alt="GameHaven — Figma & Adobe XD"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/960x660/4D0808/FEF3B5?text=assets%2Fgamehaven.jpg';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 bg-pop-cream text-pop-oxblood brutal-border font-display text-xs uppercase rounded-md -rotate-1">
+                  03 &bull; UI/UX
+                </span>
+              </div>
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 bg-pop-amber text-pop-oxblood brutal-border font-grotesk font-bold text-[11px] uppercase tracking-wider rounded-full">
+                    UI/UX &bull; Product &amp; Service Design
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-2">
+                  GameHaven
+                </h3>
+                <p class="font-grotesk font-medium text-sm sm:text-base text-white/95">
+                  Created using <strong>Figma / Adobe XD</strong>. Digital product interface focused on user flows, discovery, and interactive prototyping.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 sm:pb-7">
+              <div class="w-full py-3 px-4 bg-pop-offwhite text-pop-oxblood font-display text-xs sm:text-sm uppercase brutal-border rounded-xl flex items-center justify-between">
+                <span>Open Case Study</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: The Hair Down Block Party (Visual Design) -->
+          <article class="project-card brutal-card bg-pop-crimson text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="visual-design" onclick="openCaseStudy('block-party')">
+            <div>
+              <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
+                <img
+                  src="assets/the-hair-down-block-party.png"
+                  alt="The Hair Down Block Party — Adobe Photoshop"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/960x660/9A2424/FEF3B5?text=assets%2Fthe-hair-down-block-party.png';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 bg-pop-cream text-pop-oxblood brutal-border font-display text-xs uppercase rounded-md rotate-2">
+                  04 &bull; Visual Design
+                </span>
+              </div>
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-[11px] uppercase tracking-wider rounded-full">
+                    Visual Design
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-2">
+                  The Hair Down Block Party
+                </h3>
+                <p class="font-grotesk font-medium text-sm sm:text-base text-white/95">
+                  Created using <strong>Adobe Photoshop</strong>. Bold visual identity, event art direction, and promotional graphic system.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 sm:pb-7">
+              <div class="w-full py-3 px-4 bg-pop-offwhite text-pop-oxblood font-display text-xs sm:text-sm uppercase brutal-border rounded-xl flex items-center justify-between">
+                <span>Open Case Study</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SECOND INFINITE MARQUEE TICKER ==================== -->
+    <div class="bg-pop-oxblood text-pop-cream border-b-4 border-pop-oxblood py-4 marquee-wrap select-none" aria-hidden="true">
+      <div class="marquee-track font-display text-lg sm:text-2xl uppercase tracking-widest">
+        <span class="mx-8">Let Your Ideas Come To Life &#9733;</span>
+        <span class="mx-8">Let Your Ideas Come To Life &#9733;</span>
+        <span class="mx-8">Let Your Ideas Come To Life &#9733;</span>
+        <span class="mx-8">Let Your Ideas Come To Life &#9733;</span>
+        <span class="mx-8">Let Your Ideas Come To Life &#9733;</span>
+        <span class="mx-8">Let Your Ideas Come To Life &#9733;</span>
+      </div>
+    </div>
+
+    <!-- ==================== 6. ABOUT ME & VISUAL STRIP ==================== -->
+    <section id="about" class="bg-pop-offwhite border-b-4 border-pop-oxblood">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Bio Column -->
+          <div class="lg:col-span-5">
+            <span class="inline-block px-3 py-1 bg-pop-teal text-white brutal-border font-grotesk font-bold text-xs uppercase tracking-widest mb-4 -rotate-1 rounded">
+              About Me
+            </span>
+            <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none mb-6 text-pop-oxblood">
+              Art Meets Systems.
+            </h2>
+            <div class="bg-white brutal-border-4 brutal-shadow p-6 sm:p-7 rounded-2xl">
+              <p class="font-grotesk font-bold text-base sm:text-lg leading-relaxed mb-4 text-pop-oxblood">
+                Multidisciplinary Designer &amp; Artist | Passionate about 3D Modeling, Digital Art, Web Development/UI Design, Branding, Product Management &amp; Service Design.
+              </p>
+              <p class="text-sm sm:text-base text-pop-oxblood/80 leading-relaxed">
+                From tactile ceramics and Blender environments to Figma product flows and bold Photoshop brand identities, I turn raw ideas into cohesive, memorable experiences.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tilted Polaroid / Sticker Grid of About Gallery Images -->
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 items-center">
+            <div class="bg-white p-2.5 pb-6 brutal-border brutal-shadow-sm rounded-xl -rotate-2 hover:rotate-0 transition-transform">
+              <div class="aspect-square overflow-hidden border-2 border-pop-oxblood rounded-md bg-pop-offwhite">
+                <img src="assets/about-01.jpg" alt="Portfolio gallery visual 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/FEF3B5/4D0808?text=assets%2Fabout-01.jpg';" />
+              </div>
+            </div>
+
+            <div class="bg-pop-cream p-2.5 pb-6 brutal-border brutal-shadow-sm rounded-xl rotate-2 hover:rotate-0 transition-transform">
+              <div class="aspect-square overflow-hidden border-2 border-pop-oxblood rounded-md bg-pop-offwhite">
+                <img src="assets/about-02.png" alt="Portfolio gallery visual 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/DD9431/4D0808?text=assets%2Fabout-02.png';" />
+              </div>
+            </div>
+
+            <div class="bg-white p-2.5 pb-6 brutal-border brutal-shadow-sm rounded-xl -rotate-1 hover:rotate-0 transition-transform">
+              <div class="aspect-square overflow-hidden border-2 border-pop-oxblood rounded-md bg-pop-offwhite">
+                <img src="assets/about-03.png" alt="Portfolio gallery visual 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/2F5869/FEF3B5?text=assets%2Fabout-03.png';" />
+              </div>
+            </div>
+
+            <div class="bg-pop-crimson p-2.5 pb-6 brutal-border brutal-shadow-sm rounded-xl rotate-1 hover:rotate-0 transition-transform">
+              <div class="aspect-square overflow-hidden border-2 border-pop-oxblood rounded-md bg-pop-offwhite">
+                <img src="assets/about-04.jpg" alt="Portfolio gallery visual 4" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/9A2424/FEF3B5?text=assets%2Fabout-04.jpg';" />
+              </div>
+            </div>
+
+            <div class="bg-pop-amber p-2.5 pb-6 brutal-border brutal-shadow-sm rounded-xl -rotate-2 hover:rotate-0 transition-transform col-span-2 sm:col-span-2">
+              <div class="aspect-[16/9] sm:aspect-[2/1] overflow-hidden border-2 border-pop-oxblood rounded-md bg-pop-offwhite">
+                <img src="assets/about-05.jpg" alt="Portfolio gallery visual 5" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/DD9431/4D0808?text=assets%2Fabout-05.jpg';" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ARTWORK DIRECTORY (01–07) ==================== -->
+    <section id="directory" class="bg-pop-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div class="mb-10">
+          <span class="inline-block px-3 py-1 bg-pop-amber text-pop-oxblood brutal-border font-grotesk font-bold text-xs uppercase tracking-widest mb-3 rotate-1 rounded">
+            Index 01–07
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none text-pop-oxblood">
+            Artwork Directory
+          </h2>
+        </div>
+
+        <div class="space-y-3" id="directoryList">
+          <button onclick="jumpToFilter('all')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-cream brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-oxblood text-pop-cream px-2.5 py-1 rounded">01</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">Artwork</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">View All &rarr;</span>
+          </button>
+
+          <button onclick="jumpToFilter('3d-ceramics')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-amber brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-oxblood text-pop-cream px-2.5 py-1 rounded">02</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">3D / Ceramics</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">Filter &rarr;</span>
+          </button>
+
+          <button onclick="jumpToFilter('3d-ceramics')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-teal hover:text-white brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-oxblood text-pop-cream px-2.5 py-1 rounded">03</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">Blender</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">Filter &rarr;</span>
+          </button>
+
+          <button onclick="jumpToFilter('visual-design')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-crimson hover:text-white brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-oxblood text-pop-cream px-2.5 py-1 rounded">04</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">Branding</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">Filter &rarr;</span>
+          </button>
+
+          <button onclick="jumpToFilter('ui-ux')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-oxblood hover:text-pop-cream brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-teal text-white px-2.5 py-1 rounded">05</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">UI / UX Design</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">Filter &rarr;</span>
+          </button>
+
+          <button onclick="showDirectoryToast('06 — Motion Graphics', 'Kinetic typography, 3D turnarounds, and micro-motion explorations.')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-cream brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-oxblood text-pop-cream px-2.5 py-1 rounded">06</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">Motion Graphics</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">Info</span>
+          </button>
+
+          <button onclick="showDirectoryToast('07 — Concepts', 'Early-stage product hypotheses, service blueprints, and visual experiments.')" class="w-full text-left px-5 sm:px-7 py-4 sm:py-5 bg-white hover:bg-pop-amber brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 transition-colors brutal-btn text-pop-oxblood">
+            <div class="flex items-center gap-4 sm:gap-8">
+              <span class="font-display text-sm sm:text-base bg-pop-oxblood text-pop-cream px-2.5 py-1 rounded">07</span>
+              <span class="font-display text-xl sm:text-2xl uppercase">Concepts</span>
+            </div>
+            <span class="font-grotesk font-bold text-xs sm:text-sm uppercase">Info</span>
+          </button>
+        </div>
+
+        <!-- Toast Message for Directory Info -->
+        <div id="directoryToast" class="hidden mt-5 p-4 bg-pop-cream text-pop-oxblood brutal-border brutal-shadow-sm rounded-xl flex items-center justify-between gap-4 font-grotesk font-bold text-sm">
+          <p id="directoryToastText"></p>
+          <button onclick="document.getElementById('directoryToast').classList.add('hidden')" class="px-3 py-1 bg-pop-oxblood text-pop-cream rounded text-xs uppercase shrink-0">Close</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 8. BOLD NEO-BRUTALIST CONTACT FOOTER ==================== -->
+  <footer id="contact" class="border-t-4 border-pop-oxblood bg-pop-offwhite pt-16 sm:pt-24 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-14 border-b-4 border-pop-oxblood">
+        <!-- Left Headline & Quick Copy -->
+        <div class="lg:col-span-6">
+          <span class="inline-block px-3 py-1 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-xs uppercase tracking-widest mb-4 -rotate-1 rounded">
+            Open For Work
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.95] mb-6 text-pop-oxblood">
+            Let's Build Something
+          </h2>
+          <p class="font-grotesk font-semibold text-base sm:text-lg max-w-lg mb-8 text-pop-oxblood/85">
+            Available for Graphic Design (UI, Brand Identity &amp; 3D), Product Development &amp; Management, and Service Design roles or freelance collaborations.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="copyHandle()" class="px-5 py-3 bg-pop-cream text-pop-oxblood font-grotesk font-bold text-sm uppercase brutal-border brutal-shadow-sm brutal-btn rounded-xl">
+              Copy @artbygautamsharma
+            </button>
+            <a href="#projects" class="hero-btn-view">
+              View Work
+            </a>
+          </div>
+          <p id="copyFeedback" class="hidden mt-3 font-grotesk font-bold text-xs uppercase bg-pop-teal text-white inline-block px-3 py-1 brutal-border rounded">
+            Copied to clipboard!
+          </p>
+        </div>
+
+        <!-- Right Contact Form Stub -->
+        <div class="lg:col-span-6">
+          <form id="contactForm" class="bg-white brutal-border-4 brutal-shadow-lg rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="block font-grotesk font-bold text-xs uppercase mb-1.5 text-pop-oxblood">Name</label>
+                <input id="name" type="text" required placeholder="Your name" class="w-full px-4 py-3 bg-pop-offwhite brutal-border rounded-xl text-sm font-medium focus:outline-none focus:bg-pop-cream/50 text-pop-oxblood" />
+              </div>
+              <div>
+                <label for="email" class="block font-grotesk font-bold text-xs uppercase mb-1.5 text-pop-oxblood">Email</label>
+                <input id="email" type="email" required placeholder="you@email.com" class="w-full px-4 py-3 bg-pop-offwhite brutal-border rounded-xl text-sm font-medium focus:outline-none focus:bg-pop-cream/50 text-pop-oxblood" />
+              </div>
+            </div>
+            <div>
+              <label for="message" class="block font-grotesk font-bold text-xs uppercase mb-1.5 text-pop-oxblood">Project / Role Details</label>
+              <textarea id="message" rows="3" required placeholder="Tell me what we're building..." class="w-full px-4 py-3 bg-pop-offwhite brutal-border rounded-xl text-sm font-medium focus:outline-none focus:bg-pop-cream/50 resize-none text-pop-oxblood"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-pop-crimson text-white font-display text-sm uppercase tracking-wider brutal-border brutal-shadow-sm brutal-btn rounded-xl">
+              Send Message &rarr;
+            </button>
+            <div id="formConfirm" class="hidden p-3 bg-pop-teal text-white brutal-border rounded-xl font-grotesk font-bold text-xs sm:text-sm text-center">
+              Message received! (Demo preview — connect your email backend to go live.)
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-grotesk font-bold text-xs sm:text-sm uppercase text-pop-oxblood">
+        <p>&copy; <span id="yearSpan"></span> artbygautamsharma.</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#top" class="hover:underline">Back to Top &uarr;</a>
+          <span>&bull;</span>
+          <a href="#projects" class="hover:underline">Projects</a>
+          <span>&bull;</span>
+          <a href="#expertise" class="hover:underline">Expertise</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CHUNKY NEO-BRUTALIST CASE STUDY MODAL ==================== -->
+  <div id="caseStudyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#4D0808]/80 backdrop-blur-sm">
+    <div class="modal-pop relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-pop-offwhite brutal-border-4 brutal-shadow-lg rounded-2xl p-6 sm:p-8">
+      <!-- Close Button -->
+      <button onclick="closeCaseStudy()" class="absolute top-4 right-4 w-10 h-10 bg-pop-crimson text-white brutal-border brutal-shadow-sm brutal-btn rounded-lg font-display text-lg flex items-center justify-center" aria-label="Close modal">
+        &times;
+      </button>
+
+      <!-- Modal Header -->
+      <span id="modalBadge" class="inline-block px-3 py-1 bg-pop-cream text-pop-oxblood brutal-border font-grotesk font-bold text-xs uppercase tracking-wider rounded-full mb-3 -rotate-1"></span>
+      <h3 id="modalTitle" class="font-display text-3xl sm:text-4xl uppercase leading-tight mb-2 pr-10 text-pop-oxblood"></h3>
+      <p id="modalTools" class="font-grotesk font-bold text-sm text-pop-oxblood/80 mb-5"></p>
+
+      <!-- Real Project Image Inside Modal -->
+      <div class="aspect-[16/9] w-full brutal-border-4 rounded-xl overflow-hidden bg-pop-oxblood mb-6">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Role & Tools Footer -->
+      <p id="modalRoleTools" class="font-grotesk font-semibold text-sm text-pop-oxblood/90"></p>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL FOR ILLUSTRATIONS ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#4D0808]/85 backdrop-blur-sm">
+    <div class="modal-pop relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-pop-offwhite brutal-border-4 brutal-shadow-lg rounded-2xl p-5 sm:p-7">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 bg-pop-crimson text-white brutal-border brutal-shadow-sm brutal-btn rounded-lg font-display text-lg flex items-center justify-center z-10" aria-label="Close lightbox">
+        &times;
+      </button>
+      <span id="lightboxCat" class="inline-block px-3 py-1 bg-pop-cream text-pop-oxblood brutal-border font-grotesk font-bold text-xs uppercase tracking-wider rounded-full mb-2 -rotate-1"></span>
+      <h3 id="lightboxTitle" class="font-display text-2xl sm:text-3xl uppercase leading-tight mb-3 pr-10 text-pop-oxblood"></h3>
+      <div class="w-full brutal-border-4 rounded-xl overflow-hidden bg-pop-oxblood mb-4">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[60vh] object-contain mx-auto" />
+      </div>
+      <p id="lightboxDesc" class="font-grotesk font-medium text-sm text-pop-oxblood/90 leading-relaxed mb-5"></p>
+      <div class="flex justify-end">
+        <button onclick="closeLightbox()" class="px-5 py-2.5 bg-pop-oxblood text-pop-cream font-display text-xs uppercase brutal-border brutal-shadow-sm brutal-btn rounded-xl">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Dynamic copyright year
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Project Filtering Logic (Exact 5 Categories)
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    function applyFilter(filter) {
+      filterButtons.forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle('bg-pop-oxblood', active);
+        btn.classList.toggle('text-pop-cream', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-pop-oxblood', !active);
+      });
+
+      projectCards.forEach(card => {
+        const cats = card.dataset.category.split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    // Illustration Filtering Logic
+    const illusFilterBtns = document.querySelectorAll('.illus-filter-btn');
+    const illusCards = document.querySelectorAll('.illus-card');
+
+    illusFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.illusFilter;
+        illusFilterBtns.forEach(b => {
+          const active = b.dataset.illusFilter === filter;
+          b.classList.toggle('bg-pop-oxblood', active);
+          b.classList.toggle('text-pop-cream', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-pop-oxblood', !active);
+        });
+        illusCards.forEach(card => {
+          if (filter === 'all' || card.dataset.illusCat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Lightbox Modal Controls
+    const lightboxModal = document.getElementById('lightboxModal');
+
+    function openLightbox(src, title, cat, desc) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = title;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxCat').textContent = cat;
+      document.getElementById('lightboxDesc').textContent = desc;
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
+    });
+
+    // Directory Helpers
+    function jumpToFilter(cat) {
+      applyFilter(cat);
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showDirectoryToast(title, desc) {
+      const toast = document.getElementById('directoryToast');
+      const text = document.getElementById('directoryToastText');
+      text.textContent = `${title}: ${desc}`;
+      toast.classList.remove('hidden');
+    }
+
+    // Existing 4 Projects Data (Local assets/ paths — zero external Wix references)
+    const projectsData = {
+      'letting-go': {
+        title: 'The Art Of Letting Go',
+        badge: '3D/ Ceramics',
+        tools: 'Created using Ceramics',
+        role: 'Multidisciplinary Artist & Designer — Ceramics, Material Exploration',
+        image: 'assets/the-art-of-letting-go.jpg',
+      },
+      'escapist': {
+        title: 'The Escapist',
+        badge: '3D/ Ceramics • Visual Design',
+        tools: 'Created using Blender & Substance Painter',
+        role: '3D Artist — Blender, Substance Painter, Lighting & Shading',
+        image: 'assets/the-escapist.png',
+      },
+      'gamehaven': {
+        title: 'GameHaven',
+        badge: 'UI/UX • Product & Service Design',
+        tools: 'Created using Figma / Adobe XD',
+        role: 'UI/UX & Product Designer — Figma, Adobe XD, Prototyping & Flows',
+        image: 'assets/gamehaven.jpg',
+      },
+      'block-party': {
+        title: 'The Hair Down Block Party',
+        badge: 'Visual Design',
+        tools: 'Created using Adobe Photoshop',
+        role: 'Brand & Graphic Designer — Adobe Photoshop, Visual Identity & Art Direction',
+        image: 'assets/the-hair-down-block-party.png',
+      }
+    };
+
+    const modal = document.getElementById('caseStudyModal');
+
+    function openCaseStudy(key) {
+      const item = projectsData[key];
+      if (!item) return;
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalTools').textContent = item.tools;
+      const roleEl = document.getElementById('modalRoleTools');
+      if (roleEl) roleEl.textContent = item.role;
+      const img = document.getElementById('modalImage');
+      img.src = item.image;
+      img.alt = item.title;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeCaseStudy();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeCaseStudy();
+    });
+
+    // Clipboard copy using execCommand for iframe compatibility
+    function copyHandle() {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = '@artbygautamsharma';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      const fb = document.getElementById('copyFeedback');
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 2600);
+    }
+
+    // Contact form demo submit
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formConfirm').classList.remove('hidden');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
