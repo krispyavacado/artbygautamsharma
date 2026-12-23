@@ -77,7 +77,7 @@
       box-shadow: 8px 8px 0px var(--oxblood);
     }
 
-    /* Explicit Hero CTA Button Styles (25% reduced size, zero override conflicts) */
+    /* Explicit Hero CTA Button Styles */
     .hero-btn-view {
       display: inline-flex;
       align-items: center;
@@ -204,7 +204,7 @@
       <!-- Desktop Pill Navigation -->
       <nav class="hidden md:flex items-center gap-2 lg:gap-3 font-grotesk font-bold text-sm uppercase tracking-wide text-pop-oxblood">
         <a href="#projects" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-amber transition-colors">Work</a>
-        <a href="#directory" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-teal hover:text-white transition-colors">Directory</a>
+        <a href="#featured-artworks" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-teal hover:text-white transition-colors">Artworks</a>
         <a href="#about" class="px-4 py-2 rounded-full bg-white brutal-border hover:bg-pop-crimson hover:text-white transition-colors">About</a>
         <a href="https://freehounds.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-pop-amber brutal-border hover:bg-pop-cream transition-colors">Freehounds &#8599;</a>
       </nav>
@@ -225,7 +225,7 @@
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden md:hidden border-t-4 border-pop-oxblood bg-pop-cream px-4 py-4 space-y-2 font-grotesk font-bold uppercase text-sm text-pop-oxblood">
       <a href="#projects" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">Work</a>
-      <a href="#directory" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">Directory</a>
+      <a href="#featured-artworks" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">Artworks</a>
       <a href="#about" class="block px-4 py-2.5 bg-white brutal-border rounded-lg">About</a>
       <a href="https://freehounds.in" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 bg-pop-amber brutal-border rounded-lg">Freehounds &#8599;</a>
       <a href="#contact" class="block px-4 py-2.5 rounded-lg text-center" style="background-color:#9A2424;color:#FFFFFF;border:2px solid #4D0808;">Get in Touch &rarr;</a>
@@ -236,15 +236,22 @@
 
     <!-- ==================== 1. FULL-BLEED HERO BANNER ==================== -->
     <section class="relative w-full min-h-[calc(100svh-5rem)] flex items-center justify-center border-b-4 border-pop-oxblood overflow-hidden bg-pop-offwhite">
-      <!-- Raw, Un-Tinted, Full-Color Gallery Hero Image (NO overlays, NO gradients, NO blend modes) -->
+      <!-- Gallery Hero Image with 10% Blur & 10% Darken -->
       <img
         src="https://krispyavacado.github.io/artbygautamsharma/assets/hero-gallery.jpg"
         alt="Gautam Sharma — Portfolio Gallery Hero"
-        style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: none; mix-blend-mode: normal; opacity: 1;"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: blur(2px) brightness(0.9); transform: scale(1.03); opacity: 1;"
         onerror="this.src='https://placehold.co/1920x1080/2F5869/FEF3B5?text=assets%2Fhero-gallery.jpg';"
       />
 
-      <!-- Hero Overlaid Typography (Directly over raw photo) -->
+      <!-- 10% SVG Film Grain Overlay -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none"
+        style="position: absolute; inset: 0; z-index: 10; opacity: 0.1; mix-blend-mode: overlay; background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"
+      ></div>
+
+      <!-- Hero Overlaid Typography -->
       <div class="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 lg:py-12 text-center flex flex-col items-center justify-center">
         <!-- Tilted Sticker Pill -->
         <div class="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 bg-pop-cream text-pop-oxblood brutal-border brutal-shadow-sm font-grotesk font-bold text-xs sm:text-sm uppercase tracking-widest -rotate-2 mb-4 sm:mb-5 rounded-full">
@@ -265,7 +272,7 @@
           Visual, Product &amp; Service Designer
         </div>
 
-        <!-- Compact Hero CTA Buttons (25% reduced size, explicit inline styles) -->
+        <!-- Compact Hero CTA Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <a
             href="#projects"
@@ -502,7 +509,7 @@
             </h2>
           </div>
 
-          <!-- Interactive Filter Pills (Exact 5 Categories) -->
+          <!-- Interactive Filter Pills -->
           <div class="flex flex-wrap gap-2.5" id="filterBar" role="tablist" aria-label="Filter projects">
             <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full font-grotesk font-bold text-xs sm:text-sm uppercase brutal-border brutal-shadow-sm bg-pop-oxblood text-pop-cream brutal-btn">
               All
@@ -522,10 +529,10 @@
           </div>
         </div>
 
-        <!-- 4 Existing Projects Grid -->
+        <!-- 9 Projects Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" id="projectsGrid">
 
-          <!-- Project 1: The Art Of Letting Go (3D/ Ceramics) -->
+          <!-- Project 1: The Art Of Letting Go -->
           <article class="project-card brutal-card bg-pop-amber text-pop-oxblood brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="3d-ceramics" onclick="openCaseStudy('letting-go')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
@@ -561,7 +568,7 @@
             </div>
           </article>
 
-          <!-- Project 2: The Escapist (3D/ Ceramics, Visual Design) -->
+          <!-- Project 2: The Escapist -->
           <article class="project-card brutal-card bg-pop-teal text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="3d-ceramics visual-design" onclick="openCaseStudy('escapist')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
@@ -597,7 +604,7 @@
             </div>
           </article>
 
-          <!-- Project 3: GameHaven (UI/UX, Product & Service Design) -->
+          <!-- Project 3: GameHaven -->
           <article class="project-card brutal-card bg-pop-oxblood text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="ui-ux product-service" onclick="openCaseStudy('gamehaven')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
@@ -633,7 +640,7 @@
             </div>
           </article>
 
-          <!-- Project 4: The Hair Down Block Party (Visual Design) -->
+          <!-- Project 4: The Hair Down Block Party -->
           <article class="project-card brutal-card bg-pop-crimson text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="visual-design" onclick="openCaseStudy('block-party')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
@@ -669,7 +676,7 @@
             </div>
           </article>
 
-          <!-- Project 5: MeshEx (UI/UX, Product & Service Design) -->
+          <!-- Project 5: MeshEx -->
           <article class="project-card brutal-card bg-pop-cream text-pop-oxblood brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="ui-ux product-service" onclick="openCaseStudy('meshex')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
@@ -705,7 +712,7 @@
             </div>
           </article>
 
-          <!-- Project 6: Do You Read Me (Visual Design) -->
+          <!-- Project 6: Do You Read Me -->
           <article class="project-card brutal-card bg-pop-amber text-pop-oxblood brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="visual-design" onclick="openCaseStudy('do-you-read-me')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood relative">
@@ -741,8 +748,7 @@
             </div>
           </article>
 
-          <!-- Project 5: MeshEx (UI/UX, Product & Service Design) -->
-          <!-- Project 7: HOW2SURVIVE (Product & Service Design) -->
+          <!-- Project 7: HOW2SURVIVE -->
           <article class="project-card brutal-card bg-pop-teal text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="product-service" onclick="openCaseStudy('how2survive')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood/90 relative flex items-center justify-center">
@@ -778,7 +784,7 @@
             </div>
           </article>
 
-          <!-- Project 8: Healthy Passport (Product & Service Design) -->
+          <!-- Project 8: Healthy Passport -->
           <article class="project-card brutal-card bg-pop-cream text-pop-oxblood brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="product-service" onclick="openCaseStudy('healthy-passport')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-pop-oxblood/10 relative flex items-center justify-center">
@@ -814,7 +820,7 @@
             </div>
           </article>
 
-          <!-- Project 9: After Effects Study & Animation (Visual Design) -->
+          <!-- Project 9: After Effects Study & Animation -->
           <article class="project-card brutal-card bg-pop-oxblood text-white brutal-border-4 brutal-shadow-lg rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer" data-category="visual-design" onclick="openCaseStudy('vhs-animation')">
             <div>
               <div class="aspect-[16/11] border-b-4 border-pop-oxblood overflow-hidden bg-black relative">
@@ -856,9 +862,67 @@
       </div>
     </section>
 
+    <!-- ==================== 5. ABOUT ME SECTION ==================== -->
+    <section id="about" class="border-b-4 border-pop-oxblood bg-pop-cream py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Intro -->
+          <div class="lg:col-span-5">
+            <span class="inline-block px-3 py-1 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-xs uppercase tracking-widest mb-4 -rotate-1 rounded">
+              About Me
+            </span>
+            <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-tight leading-none text-pop-oxblood mb-5">
+              Gautam Sharma
+            </h2>
+            <p class="font-grotesk font-semibold text-base sm:text-lg text-pop-oxblood/90 leading-relaxed mb-6">
+              I'm a multidisciplinary designer working across <strong>Graphic Design</strong>, <strong>Product Development</strong>, and <strong>Service Design</strong>—combining bold visual craft with human-centered systems thinking.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-white brutal-border rounded-full font-grotesk font-bold text-xs uppercase">Graphic Design</span>
+              <span class="px-3 py-1.5 bg-white brutal-border rounded-full font-grotesk font-bold text-xs uppercase">Product Development</span>
+              <span class="px-3 py-1.5 bg-white brutal-border rounded-full font-grotesk font-bold text-xs uppercase">Service Design</span>
+            </div>
+          </div>
+
+          <!-- Right 3 Discipline Cards -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="bg-pop-amber text-pop-oxblood brutal-border-4 brutal-shadow rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-display text-xs uppercase opacity-80 block mb-2">01</span>
+                <h3 class="font-display text-xl uppercase leading-tight mb-2">Graphic Design</h3>
+                <p class="font-grotesk font-medium text-sm text-pop-oxblood/90">
+                  Visual identities, illustrations, UI design, 3D renders, and motion studies.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-pop-teal text-white brutal-border-4 brutal-shadow rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-display text-xs uppercase opacity-80 block mb-2">02</span>
+                <h3 class="font-display text-xl uppercase leading-tight mb-2">Product Development</h3>
+                <p class="font-grotesk font-medium text-sm text-white/95">
+                  Interactive prototyping, user flows, product strategy, and end-to-end execution.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-pop-crimson text-white brutal-border-4 brutal-shadow rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-display text-xs uppercase opacity-80 block mb-2">03</span>
+                <h3 class="font-display text-xl uppercase leading-tight mb-2">Service Design</h3>
+                <p class="font-grotesk font-medium text-sm text-white/95">
+                  Research-driven handbooks, community systems, and seamless user journeys.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ==================== 9. BOLD NEO-BRUTALIST CONTACT FOOTER ==================== -->
+  <!-- ==================== 6. BOLD NEO-BRUTALIST CONTACT FOOTER ==================== -->
   <footer id="contact" class="border-t-4 border-pop-oxblood bg-pop-offwhite pt-16 sm:pt-24 pb-10">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-14 border-b-4 border-pop-oxblood">
@@ -867,12 +931,9 @@
           <span class="inline-block px-3 py-1 bg-pop-oxblood text-pop-cream font-grotesk font-bold text-xs uppercase tracking-widest mb-4 -rotate-1 rounded">
             Open For Work
           </span>
-          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.95] mb-6 text-pop-oxblood">
+          <h2 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[0.95] mb-8 text-pop-oxblood">
             Let's Build Something
           </h2>
-          <p class="font-grotesk font-semibold text-base sm:text-lg max-w-lg mb-8 text-pop-oxblood/85">
-            Available for Graphic Design (UI, Brand Identity &amp; 3D), Product Development &amp; Management, and Service Design roles or freelance collaborations.
-          </p>
 
           <div class="flex flex-wrap items-center gap-3">
             <a href="https://www.instagram.com/artbygautamsharma/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-pop-cream text-pop-oxblood font-grotesk font-bold text-sm uppercase brutal-border brutal-shadow-sm brutal-btn rounded-xl">
@@ -922,7 +983,7 @@
           <span>&bull;</span>
           <a href="#projects" class="hover:underline">Projects</a>
           <span>&bull;</span>
-          <a href="#expertise" class="hover:underline">Expertise</a>
+          <a href="#about" class="hover:underline">About</a>
         </div>
       </div>
     </div>
@@ -990,7 +1051,7 @@
       a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Project Filtering Logic (Exact 5 Categories)
+    // Project Filtering Logic
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
@@ -1068,7 +1129,7 @@
       if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) closeLightbox();
     });
 
-    // Existing Projects Data (Hosted on GitHub Pages with full media galleries)
+    // Existing Projects Data
     const BASE_ASSETS = 'https://krispyavacado.github.io/artbygautamsharma/assets/';
     const projectsData = {
       'letting-go': {
